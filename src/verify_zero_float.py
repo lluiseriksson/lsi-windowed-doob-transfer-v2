@@ -61,6 +61,23 @@ def verify_suite_1_lsi_mlsi_rothaus() -> dict[str, object]:
     assert sp.simplify(sp.expand(ent_series).coeff(eps, 1)) == 0
     assert sp.simplify(sp.expand(ent_series).coeff(eps, 2) - 2 * var_g) == 0
 
+    # 1a-ii. Exact symbolic MLSI Taylor expansion (Theorem 14) & cubic asymmetry on Ber(p):
+    # Ent(1 + eps g) = (1/2) eps^2 Var(g) + O(eps^3), (1/2) E(1+eps g, ln(1+eps g)) = (1/2) eps^2 Var(g) + O(eps^3)
+    # and ratio = 1 + ((1 - 2p)/3) * eps * a + O(eps^2) where a = g1 - g0!
+    ent1_expr = w0 * f0 * sp.log(f0) + w1 * f1 * sp.log(f1)
+    ent1_ser = sp.expand(sp.series(ent1_expr, eps, 0, 4).removeO())
+    e2 = sp.simplify(ent1_ser.coeff(eps, 2))
+    e3 = sp.simplify(ent1_ser.coeff(eps, 3))
+    assert sp.simplify(e2 - sp.Rational(1, 2) * var_g) == 0
+    dir_mlsi = sp.Rational(1, 2) * w0 * w1 * (f1 - f0) * (sp.log(f1) - sp.log(f0))
+    dir_mlsi_ser = sp.expand(sp.series(dir_mlsi, eps, 0, 4).removeO())
+    d2 = sp.simplify(dir_mlsi_ser.coeff(eps, 2))
+    d3 = sp.simplify(dir_mlsi_ser.coeff(eps, 3))
+    assert sp.simplify(d2 - sp.Rational(1, 2) * var_g) == 0
+    # Ratio (d2*eps^2 + d3*eps^3)/(e2*eps^2 + e3*eps^3) = 1 + ((d3 - e3)/e2)*eps + O(eps^2)
+    c1_ratio = sp.simplify((d3 - e3) / e2)
+    assert sp.simplify(c1_ratio - sp.Rational(1, 6) * (2 * p - 1) * a) == 0
+
     # 1b. Exact rational logarithmic mean inequality for u >= 1:
     # 2(u-1)/(u+1) <= ln(u) <= (u^2 - 1)/(2u) and 4(sqrt(u) - 1)^2 <= (u - 1) * 2(u-1)/(u+1)?
     # Even tighter: ln(u) >= 2(u-1)/(u+1) and 4(s-1)^2 <= (s^2-1) * 2(s^2-1)/(s^2+1)?
@@ -293,6 +310,10 @@ def verify_suite_4_z2_gauge_slabs_and_rp() -> dict[str, object]:
     C = sp.simplify(x ** (-2) * (c_x**4 + s_x**4))
     detK = sp.factor(A * C - B**2)
     assert sp.simplify(detK - (x**8 - 1) ** 4 / (64 * x**16)) == 0
+    # Verify exact hyperbolic identity: (x^8 - 1)^4 / (64 x^16) = (1/4) sinh^4(2*beta) for x = exp(beta/2)
+    beta_s = sp.symbols("beta_s", positive=True)
+    sinh_2b = (sp.exp(2 * beta_s) - sp.exp(-2 * beta_s)) / 2
+    assert sp.simplify(detK.subs(x, sp.exp(beta_s / 2)) - sp.Rational(1, 4) * sinh_2b**4) == 0
     assert sp.simplify(C / A - x ** (-4)) == 0
 
     # Exact polynomial positivity of mu1(x) - (1 - 4/x^2) > 0 for all x >= 2 (y = x^2 = u + 4, u >= 0)
