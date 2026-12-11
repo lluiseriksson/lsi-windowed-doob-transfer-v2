@@ -3,7 +3,7 @@
 - **Author:** Lluis Eriksson (Independent Researcher, Östersund, Sweden — `editor@airr.science`)
 - **Record ID:** `ARR-2026-2MF2AYPVBX9V5T7Y` (Version 2)
 - **Canonical URL:** <https://airr.science/papers/ARR-2026-2MF2AYPVBX9V5T7Y/>
-- **Code & Formal Verification:** <https://github.com/lluiseriksson/lsi-windowed-doob-transfer-v2> (tag `v1.0.0`)
+- **Code & Formal Verification:** <https://github.com/lluiseriksson/lsi-windowed-doob-transfer-v2> (tag `v1.0.1`)
 
 ## Summary
 

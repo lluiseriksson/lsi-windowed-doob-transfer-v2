@@ -229,6 +229,14 @@ def verify_suite_3_doob_repair_and_remark28_refutation() -> dict[str, object]:
         assert row_corr == sp.Rational(11, 14) * sp.Rational(7, 11) ** n
         assert doob_corr != row_corr
 
+    # Exact pi_Gibbs-centered observable O_mix = (1, -1/2, -2) for Fig. 3(b) effective-mass monotonicity:
+    o_mix = sp.Matrix([sp.Integer(1), sp.Rational(-1, 2), sp.Integer(-2)])
+    assert sum(pi3[i] * o_mix[i] for i in range(3)) == 0
+    for n in range(0, 6):
+        c_mix = sum(pi3[i] * o_mix[i] * (P3_doob**n * o_mix)[i] for i in range(3))
+        expected_mix = sp.Rational(1, 2) * sp.Rational(7, 10) ** n + sp.Rational(1, 2) * sp.Rational(1, 10) ** n
+        assert c_mix == expected_mix
+
     return {
         "K2_r_phys": "1/6",
         "K2_mu1_row": "3/14",
@@ -298,17 +306,24 @@ def verify_suite_4_z2_gauge_slabs_and_rp() -> dict[str, object]:
     assert all(coeff > 0 for coeff in num_u.all_coeffs())
     assert all(coeff > 0 for coeff in den_u.all_coeffs())
 
-    # 4c. Exact 4x4 2-plaquette (2+1)D Z2 gauge-invariant slab determinant positivity at x = 2
+    # 4c. Exact 4x4 2-plaquette (2+1)D Z2 gauge-invariant slab determinant positivity at x in {2, 3}
     states2 = [(1, 1), (1, -1), (-1, 1), (-1, -1)]
-    K2p = sp.zeros(4, 4)
-    for i, (w1, w2) in enumerate(states2):
-        for j, (u1, u2) in enumerate(states2):
-            spatial = x_num ** (w1 + w2 + u1 + u2)
-            temporal = c_num**7 + c_num**3 * s_num**4 * (w1 * u1 + w2 * u2) + c_num * s_num**6 * (w1 * w2 * u1 * u2)
-            K2p[i, j] = sp.simplify(spatial * temporal)
-    assert K2p.is_symmetric()
-    for k in range(1, 5):
-        assert K2p[:k, :k].det() > 0  # Sylvester's criterion -> strictly SPD (reflection positive!)
+    for x_chk in (sp.Integer(2), sp.Integer(3)):
+        c_chk = (x_chk**2 + x_chk ** (-2)) / 2
+        s_chk = (x_chk**2 - x_chk ** (-2)) / 2
+        K2p = sp.zeros(4, 4)
+        for i, (w1, w2) in enumerate(states2):
+            for j, (u1, u2) in enumerate(states2):
+                spatial = x_chk ** (w1 + w2 + u1 + u2)
+                temporal = (
+                    c_chk**7
+                    + c_chk**3 * s_chk**4 * (w1 * u1 + w2 * u2)
+                    + c_chk * s_chk**6 * (w1 * w2 * u1 * u2)
+                )
+                K2p[i, j] = sp.simplify(spatial * temporal)
+        assert K2p.is_symmetric()
+        for k in range(1, 5):
+            assert K2p[:k, :k].det() > 0  # Sylvester's criterion -> strictly SPD (reflection positive!)
 
     return {
         "K16_gauge_commutes": True,
