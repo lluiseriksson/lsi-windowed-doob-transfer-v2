@@ -1,0 +1,40 @@
+name = "lsi-windowed-doob-transfer"
+version = "2.0.0"
+defaultTargets = [
+  "OrderedFieldFoundations",
+  "DiscreteLSIAndRothaus",
+  "WindowedConditionalAssembly",
+  "TransferMatrixDoobBackend",
+  "SharpObstructionsAndScope",
+  "AuditAxioms"
+]
+
+[[lean_lib]]
+name = "OrderedFieldFoundations"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "DiscreteLSIAndRothaus"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "WindowedConditionalAssembly"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "TransferMatrixDoobBackend"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "SharpObstructionsAndScope"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AuditAxioms"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true"]

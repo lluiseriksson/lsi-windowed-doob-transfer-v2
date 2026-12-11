@@ -1,0 +1,570 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\dir}{\mathcal{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Pdoob}{P_{\mathrm{Doob}}}
+\newcommand{\That}{\widehat{T}}
+\newcommand{\Ttilde}{\widetilde{T}}
+\newcommand{\Dphys}{\Delta_{\mathrm{phys}}}
+\newcommand{\Hphys}{\mathcal{H}_{\mathrm{phys}}}
+
+\title{\bfseries From Uniform Log-Sobolev Inequalities to Transfer-Matrix Mass Gaps:\\
+Rothaus Linearization, Overlapping-Window Contraction, Perron--Frobenius Doob Repair of Lattice Gauge Slabs, and Exact Obstructions}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 11, 2026\\
+\small Canonical Record: \href{https://airr.science/papers/ARR-2026-2MF2AYPVBX9V5T7Y/}{\texttt{ARR-2026-2MF2AYPVBX9V5T7Y}} (Version 2)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a complete, self-contained, and formally verified Version~2 reconstruction of \texttt{ARR-2026-2MF2AYPVBX9V5T7Y}, replacing preliminary heuristic arguments with an exact mathematical analysis of the conditional pipeline from finite-volume logarithmic Sobolev inequalities (LSI) to transfer-matrix spectral gaps. First, we explicitly scope and retract all unproved continuum four-dimensional Yang--Mills mass-gap claims from Version~1, along with Version~1's withdrawn claims of bypassing Dobrushin contraction and achieving $O(1)$ fiber oscillation independent of~$\beta$. Second, we identify and resolve a previously undetected mathematical error inside Version~1's own Remark~2.8: while Version~1 rightly observed that the row-normalized Markov transfer operator $\That = D^{-1}K$ fails the Euclidean path-integral correlation identity whenever the slab row-sum $D(\sigma) = \sum_{\sigma'} K(\sigma,\sigma')$ is non-constant, Version~1 erroneously asserted that the similarity between $D^{-1}K$ and $D^{-1/2}KD^{-1/2}$ leaves the physical mass gap $\Dphys = -\ln(\lambda_1(K)/\lambda_0(K))$ unaffected. We disprove this assertion in both directions: (i)~for every $2\times 2$ strictly positive-definite symmetric slab kernel $K$, we prove universally that $\mu_1(D^{-1}K) \ge \lambda_1(K)/\lambda_0(K)$ with strict inequality whenever $D_1 \neq D_2$, so $\Delta(\That)$ strictly underestimates $\Dphys$ (witnessed rationally by $K_2 = \begin{psmallmatrix} 5 & 2 \\ 2 & 2 \end{psmallmatrix}$ with $3/14 > 1/6$); (ii)~for $3\times 3$ strictly positive-definite symmetric slab kernels, we exhibit the explicit integer-eigenvalue witness $K_3 = \begin{psmallmatrix} 8 & 1 & 2 \\ 1 & 8 & 2 \\ 2 & 2 & 2 \end{psmallmatrix}$ ($\Spec(K_3) = \{10,7,1\}$, $\psi_0 = (2,2,1)$) where $\mu_1(D^{-1}K_3) = 7/11 < 7/10 = \lambda_1(K_3)/\lambda_0(K_3)$, proving that $\Delta(\That)$ can strictly overestimate $\Dphys$; and (iii)~on the exact $(2+1)$D $\Z_2$ single-plaquette Wilson lattice gauge slab $K_{\mathrm{inv}}(x)$ ($x = e^{\beta/2} > 1$), we prove that $\Dphys(K_{\mathrm{inv}}) > 2\beta \to +\infty$ as $\beta \to \infty$ whereas $\mu_1(D^{-1}K_{\mathrm{inv}}(x)) > 1 - 4x^{-2}$ for all $x \ge 2$, forcing $\Delta(\That) \to 0$ in the exact opposite asymptotic limit. We give the canonical repair via the Perron--Frobenius Doob $h$-transform $\Pdoob = \lambda_0^{-1}\Psi_0^{-1} K \Psi_0$, proving exact row-stochasticity, detailed balance with respect to the true infinite-time Gibbs slice marginal $\pi_{\mathrm{Gibbs}}(\sigma) = \psi_0(\sigma)^2/\|\psi_0\|_2^2$, exact isospectrality $\Spec(\Pdoob) = \lambda_0^{-1}\Spec(K)$, and exact commutation with spatial gauge-averaging projectors. Third, on the functional-analytic front end, we formalize discrete Rothaus linearization ($2\alpha_{\mathrm{LSI}} \le \alpha_{\mathrm{MLSI}} \le \lambda_{\mathrm{gap}}$), exact defective-to-tight Rothaus conversion, sharp asymmetric Bernoulli constants ($\lambda_{\mathrm{gap}}(\mathrm{Ber}(p)) = 1$ vs.\ $\alpha_{\mathrm{LSI}}(2^{-r}) < 3/(2r)$), exact two-window alternating-projection variance contraction ($\E[\Var_A]+\E[\Var_B] \ge (1-\varepsilon)\Var_\mu$, saturated identically by the two-spin ferromagnetic Ising bridge), relative-entropy quasi-factorization across $d$-dimensional recursive binary covers, finite-range Dobrushin $\ell^\infty$ contraction, and an Archimedean power-domination clustering-to-gap theorem. Fourth, we prove four sharp structural obstructions establishing the irreducibility of every conditional hypothesis. All 50 headline theorems are formally verified in standalone zero-Mathlib Lean~4.36.0 (\texttt{-DwarningAsError=true}, 0~\texttt{sorry}, axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}), paired with an AST-audited zero-float exact rational/SymPy suite (5/5 suites, 6/6 \texttt{pytest -W error}) in public MIT repository \href{https://github.com/lluiseriksson/lsi-windowed-doob-transfer-v2}{\texttt{lluiseriksson/lsi-windowed-doob-transfer-v2}} (tag \texttt{v1.0.0}).
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction, Scope Retractions, and Main Results}
+\label{sec:intro}
+
+A central architectural strategy in constructive statistical mechanics and lattice gauge theory~\cite{OsterwalderSeiler1978,GlimmJaffe1987,StroockZegarlinski1992a,Martinelli1999,GuionnetZegarlinski2003} chains together three modular layers:
+\begin{equation}
+\label{eq:pipeline}
+\begin{aligned}
+&\text{Local-window LSI}(\alpha_{\mathrm{win}}) + \text{Inter-window contraction}(\eta < 1) \\
+&\qquad \Longrightarrow\; \text{Global LSI / clustering}(\xi < \infty)
+\;\Longrightarrow\; \text{Transfer-matrix gap }(\Dphys \ge \xi^{-1}).
+\end{aligned}
+\end{equation}
+In Version~1 of \texttt{ARR-2026-2MF2AYPVBX9V5T7Y}, this pipeline was proposed as an assembly for four-dimensional $\mathrm{SU}(N_c)$ Wilson lattice Yang--Mills theory at weak coupling, and a subsequent informal revision added a numerical audit (including Remark~2.8 on the row-normalized transfer operator $\That = D^{-1}K$). However, a rigorous formal audit reveals both what must be explicitly retracted from Version~1 and a subtle, previously unnoticed spectral defect inside Version~1's own Remark~2.8.
+
+\subsection{Explicit Retractions and Scope Boundary Relative to Version~1}
+\label{sec:retractions}
+
+To maintain strict scientific honesty, Version~2 explicitly establishes the following scope boundaries:
+\begin{enumerate}
+\item \textbf{No unconditional 4D continuum Yang--Mills mass gap.} Nothing in this paper proves an unconditional uniform-in-volume logarithmic Sobolev inequality, exponential clustering, or positive continuum mass gap for four-dimensional $\mathrm{SU}(N_c)$ lattice or continuum Yang--Mills theory. Every global assembly theorem proved here is \emph{explicitly conditional} on both a uniform-in-window LSI constant $\alpha_{\mathrm{win}} > 0$ and a quantitative inter-window contraction defect $\eta < 1$ (or $\varepsilon < 1$ for variance contraction).
+\item \textbf{Withdrawal of Version~1's ``no Dobrushin condition'' and ``$O(1)$ fiber oscillation'' claims.} As already flagged in the audit trail of Version~1 and rigorously formalized in Section~\ref{sec:obstructions}, single-link conditional fiber potentials in Wilson lattice gauge theory exhibit oscillation $C_{\mathrm{fib}}(\beta) = 2\beta N_c n_p$ (Theorem~\ref{thm:fiber-osc}), linear in~$\beta$ rather than $O(1)$, forcing naive single-site Holley--Stroock bounds to collapse faster than any inverse power of~$\beta$ (Theorem~\ref{thm:hs-collapse}). Moreover, without an explicit inter-window contraction bound $\eta < 1$, locally $O(1)$-gapped windows can suffer exponential global gap collapse across a ferromagnetic interface (Theorem~\ref{thm:broken-window}).
+\item \textbf{Correction and refutation of Version~1 Remark~2.8.} Version~1's Remark~2.8 observed that the row-normalized transfer operator $\That = D^{-1}K$ violates the Euclidean two-point correlation identity when the row-sum $D(\sigma) = \sum_{\sigma'} K(\sigma,\sigma')$ is non-constant, yet claimed that because $D^{-1}K$ is similar to $D^{-1/2}KD^{-1/2}$, ``the spectrum---hence $\Dphys$---is unaffected.'' That inference conflates $\Spec(D^{-1}K) = \Spec(D^{-1/2}KD^{-1/2})$ with $\lambda_0(K)^{-1}\Spec(K)$. In Section~\ref{sec:doob} we prove that $\Spec(D^{-1}K)$ and $\lambda_0(K)^{-1}\Spec(K)$ are \emph{strictly different} whenever $D$ is non-constant, that $\Delta(\That)$ can either strictly underestimate or strictly overestimate $\Dphys(K)$, and that on the $(2+1)$D $\Z_2$ Wilson lattice gauge slab they diverge to opposite limits ($\Delta(\That) \to 0$ vs.\ $\Dphys(K) \to +\infty$) as $\beta \to \infty$. The canonical exact repair is the Perron--Frobenius Doob $h$-transform $\Pdoob = \lambda_0^{-1}\Psi_0^{-1} K \Psi_0$.
+\item \textbf{Orthogonality to companion records.} Unlike~\cite{Eriksson2026_1M72} (which treats multiscale polymer expansions and triangular Volterra cross-scale telescoping) and~\cite{Eriksson2026_6XR9} (which formalizes proof-ledger DAGs and hypercubic harmonic obstructions), the present work is entirely self-contained and focuses on discrete LSI/MLSI/Rothaus functional inequalities, spatial overlapping-window alternating projections and Cesi-type binary covers, and the exact Perron--Frobenius Doob transfer-matrix back end for lattice gauge slabs.
+\end{enumerate}
+
+\subsection{Summary of Main Theorems and Formal Verification}
+\label{sec:summary}
+
+All algebraic, spectral, combinatorial, and rational theorem cores in this manuscript are formalized over an axiomatic Archimedean ordered field \texttt{OrdField} (instantiated by exact rationals \texttt{Rat}) in a standalone zero-Mathlib Lean~4.36.0 project comprising five modules and 50 audited headline theorems (\texttt{-DwarningAsError=true}, 0~\texttt{sorry}, 0~\texttt{admit}, 0~\texttt{native\_decide}, all axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}), cross-checked 1:1 by an AST-audited zero-float exact rational/SymPy suite (5/5 suites, 6/6 \texttt{pytest -W error}). Table~\ref{tab:scope} gives the complete Scope \& Formalization Boundary ledger.
+
+\section{Discrete Markov Foundations, LSI/MLSI Hierarchy, and Rothaus Tightening}
+\label{sec:lsi}
+
+Let $K$ be an Archimedean ordered field (e.g.\ $\R$ or $\Q$), and let $\Omega = \{0,\dots,n-1\}$ be a finite state space equipped with probability weights $\pi : \Omega \to K$ ($\pi_i \ge 0$, $\sum_i \pi_i = 1$) and a row-stochastic transition matrix $P : \Omega \times \Omega \to K$ ($P_{ij} \ge 0$, $\sum_j P_{ij} = 1$) satisfying detailed balance $\pi_i P_{ij} = \pi_j P_{ji}$. Define the weighted inner product $\langle f, g\rangle_\pi := \sum_i \pi_i f_i g_i$, discrete mean $\E_\pi[f] := \sum_i \pi_i f_i$, covariance $\Cov_\pi(f,g) := \sum_i \pi_i (f_i - \E_\pi f)(g_i - \E_\pi g)$, variance $\Var_\pi(f) := \Cov_\pi(f,f)$, and symmetric Dirichlet form
+\begin{equation}
+\label{eq:dirichlet}
+\dir_P(f, g) := \frac{1}{2} \sum_{i,j=0}^{n-1} \pi_i P_{ij} (f_i - f_j)(g_i - g_j),
+\qquad \dir_P(f) := \dir_P(f, f).
+\end{equation}
+
+\begin{proposition}[Ordered-Field Markov Foundations; Lean Theorems~1--10]
+\label{prop:foundations}
+Over any Archimedean ordered field $K$, the discrete Markov calculus satisfies:
+\begin{enumerate}
+\item Weighted Cauchy--Schwarz: $(\sum_i w_i f_i g_i)^2 \le (\sum_i w_i f_i^2)(\sum_i w_i g_i^2)$ for all $w_i \ge 0$, and $\Cov_\pi(f,g)^2 \le \Var_\pi(f)\Var_\pi(g)$.
+\item Shift invariance $\Var_\pi(f+c) = \Var_\pi(f)$, algebraic expansion $\Var_\pi(f) = \E_\pi[f^2] - (\E_\pi f)^2$, and the Pythagorean law of total variance $\Var_\pi(f) = \E_\pi[(f-g)^2] + \Var_\pi(g)$ whenever $\E_\pi[g] = \E_\pi[f]$ and $\langle f-g, g - \E_\pi g\rangle_\pi = 0$.
+\item Reversibility implies $L^2(\pi)$-self-adjointness $\langle f, Pg\rangle_\pi = \langle Pf, g\rangle_\pi$, nonnegativity $\dir_P(f) \ge 0$, and the exact Dirichlet--Laplacian identity $\dir_P(f) = \langle f, (I - P)f\rangle_\pi$.
+\item Bernoulli's inequality: $(1 + x)^k \ge 1 + kx$ for all $x \ge 0$ and $k \in \N$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+All ten assertions are elementary algebraic identities and discriminant arguments valid in any ordered field; full machine-checked proofs are in \texttt{OrderedFieldFoundations.lean} (Theorems~1--10).
+\end{proof}
+
+\subsection{Standard LSI, Modified LSI, and Poincar\'e Conventions}
+\label{sec:lsi-conventions}
+
+To eliminate any factor-of-2 ambiguity~\cite{DiaconisSaloffCoste1996,BobkovTetali2006,GuionnetZegarlinski2003}, we fix the following unified normalization for reversible finite Markov chains:
+\begin{align}
+\text{Poincar\'e gap } \lambda_{\mathrm{gap}}: &\quad \lambda_{\mathrm{gap}} \Var_\pi(f) \le \dir_P(f), \label{eq:poincare}\\
+\text{Standard LSI } \alpha_{\mathrm{LSI}}: &\quad \alpha_{\mathrm{LSI}} \Ent_\pi(f^2) \le \dir_P(f), \label{eq:lsi}\\
+\text{Modified LSI } \alpha_{\mathrm{MLSI}}: &\quad \alpha_{\mathrm{MLSI}} \Ent_\pi(f) \le \frac{1}{2}\dir_P(f, \ln f) \quad (f > 0), \label{eq:mlsi}
+\end{align}
+where $\Ent_\pi(h) := \E_\pi[h \ln h] - \E_\pi[h] \ln \E_\pi[h]$ for $h \ge 0$. (In the Bakry--\'Emery / Guionnet--Zegarlinski convention $\Ent_\pi(f^2) \le \frac{2}{\rho_{\mathrm{LSI}}} \dir_P(f)$, one simply sets $\rho_{\mathrm{LSI}} = 2\alpha_{\mathrm{LSI}}$, so $\rho_{\mathrm{LSI}} \le \alpha_{\mathrm{MLSI}} \le \lambda_{\mathrm{gap}}$.)
+
+\begin{theorem}[Discrete LSI--MLSI--Poincar\'e Hierarchy; Lean Theorems~11--14]
+\label{thm:lsi-hierarchy}
+For every finite reversible Markov chain $(\pi, P)$,
+\begin{equation}
+\label{eq:hierarchy}
+2\alpha_{\mathrm{LSI}} \;\le\; \alpha_{\mathrm{MLSI}} \;\le\; \lambda_{\mathrm{gap}}.
+\end{equation}
+Specifically:
+\begin{enumerate}
+\item \emph{(Second-order linearization, Theorem~11)} Any functional $\Ent_{\mathrm{sq}}$ obeying $\alpha \Ent_{\mathrm{sq}}(f) \le \dir_P(f)$ and the second-order expansion $\Ent_{\mathrm{sq}}(1 + \varepsilon g) \ge 2\varepsilon^2 \Var_\pi(g) - M\varepsilon^3$ for all $\varepsilon > 0$ implies $2\alpha \Var_\pi(g) \le \dir_P(g)$, hence $2\alpha_{\mathrm{LSI}} \le \lambda_{\mathrm{gap}}$.
+\item \emph{(Logarithmic-mean kernel and MLSI domination, Theorems~12--13)} For every $s > 0$, the exact rational identity
+\begin{equation}
+\label{eq:logmean-kernel}
+(s^2 - 1)\cdot \frac{4(s-1)}{s+1} = 4(s-1)^2
+\end{equation}
+combined with the elementary bound $\ln s \ge \frac{2(s-1)}{s+1}$ for $s \ge 1$ (whose derivative is $(s-1)^2/[s(s+1)^2] \ge 0$, vanishing at $s=1$) yields $4(\sqrt{a} - \sqrt{b})^2 \le (a-b)(\ln a - \ln b)$ for all $a,b > 0$. Summing over pairs $(i,j)$ gives $4\dir_P(\sqrt{f}) \le \dir_P(f, \ln f)$, whence $2\alpha_{\mathrm{LSI}} \le \alpha_{\mathrm{MLSI}}$.
+\item \emph{(MLSI linearization, Theorem~14)} Applying~\eqref{eq:mlsi} to $f = 1 + \varepsilon g$ with $\Ent_\pi(1 + \varepsilon g) = \frac{1}{2}\varepsilon^2\Var_\pi(g) + O(\varepsilon^3)$ and $\frac{1}{2}\dir_P(1+\varepsilon g, \ln(1+\varepsilon g)) = \frac{1}{2}\varepsilon^2 \dir_P(g) + O(\varepsilon^3)$ yields $\alpha_{\mathrm{MLSI}} \le \lambda_{\mathrm{gap}}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), scaling $\dir_P(1 + \varepsilon g) = \varepsilon^2 \dir_P(g)$, dividing by $\varepsilon^2 > 0$ gives $2\alpha\Var_\pi(g) \le \dir_P(g) + \alpha M \varepsilon$ for all $\varepsilon > 0$, forcing $2\alpha\Var_\pi(g) \le \dir_P(g)$ (proved over any ordered field in \texttt{le\_of\_forall\_pos\_add\_le}). For~(2), set $s = \sqrt{a/b}$ for $a \ge b > 0$: since $\ln(a/b) = 2\ln s \ge \frac{4(s-1)}{s+1}$, multiplying by $s^2 - 1 \ge 0$ and by $b > 0$ gives $(a-b)(\ln a - \ln b) \ge 4(\sqrt{a}-\sqrt{b})^2$. Summing against $\frac{1}{2}\pi_i P_{ij} \ge 0$ yields $4\dir_P(\sqrt{f}) \le \dir_P(f, \ln f)$, so $2\alpha_{\mathrm{LSI}}\Ent_\pi(f) \le 2\dir_P(\sqrt{f}) \le \frac{1}{2}\dir_P(f,\ln f)$. Part~(3) follows identically by dividing by $\frac{1}{2}\varepsilon^2$.
+\end{proof}
+
+\subsection{Exact Rothaus Tightening, Two-Point Bernoulli Separation, and Tensorization}
+\label{sec:rothaus-bernoulli}
+
+Step~4 of Version~1's Theorem~5.1 invokes Rothaus's lemma~\cite{Rothaus1985} to upgrade a defective LSI plus a uniform Poincar\'e inequality into a tight LSI. We formalize the exact rational conversion formula and its monotonicity ceilings, together with exact sharp two-point Bernoulli constants and two-block product tensorization.
+
+\begin{theorem}[Rothaus Defective-to-Tight Conversion; Lean Theorems~15--16]
+\label{thm:rothaus}
+Suppose $(\pi, P)$ satisfies Rothaus's centering inequality $\Ent_\pi(f^2) \le \Ent_\pi((f-\E_\pi f)^2) + 2\Var_\pi(f)$, a defective LSI $\Ent_\pi(g^2) \le \alpha_{\mathrm{def}}^{-1}\dir_P(g) + D\Var_\pi(g)$ on centered functions ($\alpha_{\mathrm{def}} > 0$, $D \ge 0$), and the Poincar\'e inequality $\lambda_{\mathrm{gap}}\Var_\pi(f) \le \dir_P(f)$ ($\lambda_{\mathrm{gap}} > 0$). Then $(\pi, P)$ satisfies the tight LSI~\eqref{eq:lsi} with exact constant
+\begin{equation}
+\label{eq:rothaus-tight}
+\alpha_{\mathrm{tight}} = \frac{\alpha_{\mathrm{def}}\,\lambda_{\mathrm{gap}}}{\lambda_{\mathrm{gap}} + (D + 2)\,\alpha_{\mathrm{def}}},
+\end{equation}
+which obeys the strict inequalities $0 < \alpha_{\mathrm{tight}} < \alpha_{\mathrm{def}}$ and $\alpha_{\mathrm{tight}} < \frac{\lambda_{\mathrm{gap}}}{D + 2}$.
+\end{theorem}
+
+\begin{proof}
+Combining Rothaus's centering bound with the defective LSI on $g = f - \E_\pi f$ (using $\dir_P(g) = \dir_P(f)$) yields $\Ent_\pi(f^2) \le \alpha_{\mathrm{def}}^{-1}\dir_P(f) + (D+2)\Var_\pi(f)$. Substituting $\Var_\pi(f) \le \lambda_{\mathrm{gap}}^{-1}\dir_P(f)$ gives $\Ent_\pi(f^2) \le (\alpha_{\mathrm{def}}^{-1} + (D+2)\lambda_{\mathrm{gap}}^{-1})\dir_P(f) = \alpha_{\mathrm{tight}}^{-1}\dir_P(f)$. Positivity of $\alpha_{\mathrm{def}}$, $\lambda_{\mathrm{gap}}$, and $D+2 \ge 2$ implies $\lambda_{\mathrm{gap}} + (D+2)\alpha_{\mathrm{def}} > \max(\lambda_{\mathrm{gap}}, (D+2)\alpha_{\mathrm{def}})$, establishing both strict ceiling bounds.
+\end{proof}
+
+\begin{theorem}[Sharp Asymmetric Bernoulli Separation and Product Tensorization; Lean Theorems~17--20]
+\label{thm:bernoulli-tensor}
+Consider the two-point asymmetric Bernoulli chain $\mathrm{Ber}(p)$ on $\{0,1\}$ with $\pi = (1-p, p)$ ($p \in (0,1)$) and i.i.d.\ resampling kernel $P_{ij} = \pi_j$.
+\begin{enumerate}
+\item \emph{(Constant Poincar\'e gap, Theorem~17)} For every $f : \{0,1\} \to K$ and every $p \in (0,1)$,
+\[
+\dir_P(f) = (1-p)p(f_0 - f_1)^2 = \Var_\pi(f), \qquad \text{hence } \lambda_{\mathrm{gap}}(\mathrm{Ber}(p)) = 1.
+\]
+\item \emph{(Symmetric saturation, Theorem~18)} At $p = 1/2$, all three inequalities in~\eqref{eq:hierarchy} saturate simultaneously: $2\alpha_{\mathrm{LSI}}(1/2) = \alpha_{\mathrm{MLSI}}(1/2) = \lambda_{\mathrm{gap}}(1/2) = 1$.
+\item \emph{(Asymmetric collapse of $\alpha_{\mathrm{LSI}}$, Theorem~19)} For $p = 2^{-r}$ ($r \ge 1$), testing~\eqref{eq:lsi} on the indicator $f = (0,1)$ gives $\dir_P(f) = p(1-p)$ and $\Ent_\pi(f^2) = p\ln(1/p) = p r \ln 2$. Using the exact rational bound $e^2 < \sum_{k=0}^8 \frac{2^k}{k!} + \frac{2^9}{9!(1 - 2/10)} = \frac{20948}{2835} < 8$ (so $\ln 2 > 2/3$), we obtain the explicit rational ceiling
+\begin{equation}
+\label{eq:ber-ceiling}
+\alpha_{\mathrm{LSI}}(\mathrm{Ber}(2^{-r})) < \frac{3}{2r} \;\xrightarrow{r\to\infty}\; 0
+\qquad \text{while } \lambda_{\mathrm{gap}}(\mathrm{Ber}(2^{-r})) = 1 \text{ identically.}
+\end{equation}
+In fact, the exact Diaconis--Saloff-Coste constant in normalization~\eqref{eq:lsi} is $\alpha_{\mathrm{LSI}}(p) = \frac{1-2p}{\ln((1-p)/p)}$ (approaching $1/2$ as $p\to 1/2$ and $0$ as $p\to 0$), while $\alpha_{\mathrm{MLSI}}(p) \in (1/2, 1]$ remains bounded away from zero, demonstrating a strict three-way separation $2\alpha_{\mathrm{LSI}}(p) < \alpha_{\mathrm{MLSI}}(p) < \lambda_{\mathrm{gap}}(p) = 1$ for every $p \in (0, 1/2)$ (Figure~\ref{fig:bernoulli}).
+\item \emph{(Two-block product tensorization, Theorem~20)} Whenever a product measure $\pi_A \otimes \pi_B$ satisfies variance subadditivity $\Var_{A\otimes B}(f) \le \E_A[\Var_B(f)] + \E_B[\Var_A(f)]$ and factor gaps $\lambda_A, \lambda_B \ge \lambda_{\min} \ge 0$, its global gap satisfies $\lambda_{A\otimes B} \ge \lambda_{\min}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), direct evaluation on $\{0,1\}$ gives $\E_\pi[f] = (1-p)f_0 + p f_1$, whence $f_0 - \E_\pi[f] = p(f_0 - f_1)$ and $f_1 - \E_\pi[f] = -(1-p)(f_0 - f_1)$, so $\Var_\pi(f) = (1-p)p^2(f_0-f_1)^2 + p(1-p)^2(f_0-f_1)^2 = (1-p)p(f_0-f_1)^2 = \dir_P(f)$. Part~(2) specializes $p = 1/2$ in~(1) and Theorem~\ref{thm:lsi-hierarchy}. For~(3), testing $f = (0,1)$ in~\eqref{eq:lsi} yields $\alpha_{\mathrm{LSI}}\cdot p r \ln 2 \le p(1-p)$, so $\alpha_{\mathrm{LSI}} \le (1-p)/(r\ln 2) < 1/(r \cdot \frac{2}{3}) = \frac{3}{2r}$. For~(4), multiplying variance subadditivity by $\lambda_{\min} \ge 0$ and bounding $\lambda_{\min}\E_A[\Var_B] \le \lambda_B\E_A[\Var_B] \le \E_A[\dir_B]$ (and symmetrically for $A$) yields $\lambda_{\min}\Var_{A\otimes B}(f) \le \dir_{A\otimes B}(f)$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_bernoulli_lsi_mlsi_gap.pdf}
+\caption{\textbf{(a)} Strict three-way functional inequality separation $2\alpha_{\mathrm{LSI}}(p) < \alpha_{\mathrm{MLSI}}(p) < \lambda_{\mathrm{gap}}(p) = 1$ for $\mathrm{Ber}(p)$ across $p \in [10^{-3}, 1/2]$; all three coincide at $p = 1/2$, while $\alpha_{\mathrm{LSI}}(p) \to 0$ as $p \to 0$ and $\alpha_{\mathrm{MLSI}}(p)$ stays bounded below by $1/2$. \textbf{(b)} Exact Rothaus tightening ratio $\alpha_{\mathrm{tight}}/\alpha_{\mathrm{def}}$ of Theorem~\ref{thm:rothaus} as a function of the defective entropy constant $D \ge 0$.}
+\label{fig:bernoulli}
+\end{figure}
+
+\section{Overlapping-Window Conditional Assembly and Dobrushin Contraction}
+\label{sec:windowed}
+
+We now formalize the spatial front end of the conditional assembly pipeline~\eqref{eq:pipeline}: bridging local uniform-in-window Poincaré/LSI bounds and finite-range inter-window mixing into global spectral gaps, global LSI constants, and exponential spatial decay of correlations, following the two-color overlapping block architecture of Cesi~\cite{Cesi2001} and Martinelli~\cite{Martinelli1999}.
+
+\subsection{Sharp Two-Subspace Alternating-Projection Contraction}
+\label{sec:two-window}
+
+Let $\Lambda = A \cup B$ be covered by two overlapping subsets (for instance, two color classes $A = \bigsqcup_r A_r$ and $B = \bigsqcup_s B_s$ whose constituent blocks are mutually separated by more than the interaction range $R$, so conditional on $A^c$ or $B^c$ the measure factorizes into independent local windows). Let $E_A, E_B$ denote the orthogonal conditional-expectation projections onto $L^2(\mathcal{F}_{A^c})$ and $L^2(\mathcal{F}_{B^c})$ in $L^2(\mu)$.
+
+\begin{theorem}[Sharp Two-Window Variance Contraction and Poincare Assembly; Lean Theorems~21--23, 26]
+\label{thm:two-window}
+Let $f \in L^2(\mu)$ be centered ($\E_\mu[f] = 0$), and write $g_A = E_A f$, $g_B = E_B f$. Suppose $E_A, E_B$ satisfy the cross-angle mixing condition
+\begin{equation}
+\label{eq:cross-angle}
+2\langle E_A f, E_B f\rangle_\mu \;\le\; \varepsilon\bigl(\|E_A f\|_{L^2(\mu)}^2 + \|E_B f\|_{L^2(\mu)}^2\bigr)
+\end{equation}
+for some $\varepsilon \in [-1, 1)$ (which holds automatically whenever $\|E_A E_B|_{\mathbf{1}^\perp}\|_{L^2\to L^2} \le \varepsilon$, by AM--GM). Then:
+\begin{enumerate}
+\item \emph{(Alternating-projection norm bound, Theorem~21)} $\|E_A f\|^2 + \|E_B f\|^2 \le (1 + \varepsilon)\|f\|^2$.
+\item \emph{(Two-window variance contraction, Theorem~22)}
+\begin{equation}
+\label{eq:var-contract}
+\E_\mu[\Var_A(f)] + \E_\mu[\Var_B(f)] \;\ge\; (1 - \varepsilon)\,\Var_\mu(f).
+\end{equation}
+\item \emph{(Global Poincare assembly, Theorem~23)} If every conditional measure on $A$ and $B$ satisfies local Poincar\'e with constant $\lambda_{\mathrm{win}} > 0$ and the block Dirichlet forms have cover multiplicity $\E_\mu[\dir_A(f)] + \E_\mu[\dir_B(f)] \le M_{\mathrm{cov}}\,\dir_\Lambda(f)$, then
+\begin{equation}
+\label{eq:poinc-assembly}
+\lambda_{\mathrm{global}}(\Lambda) \;\ge\; \frac{1 - \varepsilon}{M_{\mathrm{cov}}}\,\lambda_{\mathrm{win}}.
+\end{equation}
+\item \emph{(Exact sharpness, Theorem~26)} Inequality~\eqref{eq:var-contract} is \emph{unimprovable}: on the four-state two-spin ferromagnetic Ising model $\mu_J(s_1, s_2) \propto e^{J s_1 s_2}$ ($s_1, s_2 \in \{\pm 1\}$) with correlation $t = \tanh J \in (0,1)$ and test observable $f(s_1, s_2) = s_1 + s_2$, one has $\langle E_1 f, E_2 f\rangle_\mu = t\|E_1 f\|^2 = t\|E_2 f\|^2$ and exact identity
+\[
+\E_\mu[\Var_1(f)] + \E_\mu[\Var_2(f)] = 2(1 - t^2) = (1 - t)\cdot 2(1+t) = (1 - t)\Var_\mu(f).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $S := \|g_A\|^2 + \|g_B\|^2$. If $S = 0$ the bound is immediate from $1 + \varepsilon \ge 0$. For $S > 0$, orthogonality of projections gives $\langle f, g_A + g_B\rangle = \|g_A\|^2 + \|g_B\|^2 = S$, while~\eqref{eq:cross-angle} gives $\|g_A + g_B\|^2 = S + 2\langle g_A, g_B\rangle \le (1 + \varepsilon)S$. Applying Cauchy--Schwarz,
+\[
+S^2 = \langle f, g_A + g_B\rangle^2 \le \|f\|^2\,\|g_A + g_B\|^2 \le (1+\varepsilon)\|f\|^2 S,
+\]
+and dividing by $S > 0$ yields $S \le (1+\varepsilon)\|f\|^2$. Subtracting from $2\|f\|^2$ gives $\E[\Var_A(f)] + \E[\Var_B(f)] = 2\|f\|^2 - S \ge (1-\varepsilon)\|f\|^2$. Assertions~(3) and~(4) follow by direct algebra.
+\end{proof}
+
+\subsection{Relative-Entropy Quasi-Factorization, \texorpdfstring{$d$}{d}-Dimensional Binary Covers, and Dobrushin Decay}
+\label{sec:entropy-dobrushin}
+
+An identical two-line subtraction applies to relative entropy via the exact chain rule $\Ent_\mu(f) = \E_\mu[\Ent_A(f)] + \Ent_\mu(E_A f)$, and iterates cleanly across $d$ spatial dimensions.
+
+\begin{theorem}[Entropy Quasi-Factorization and $d$-Dim Cover; Lean Theorems~24--25]
+\label{thm:entropy-cover}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Two-window LSI assembly, Theorem~24)} If two overlapping covers $A, B$ satisfy uniform local LSI constants $\ge \alpha_{\mathrm{win}}$, Dirichlet multiplicity $M_{\mathrm{cov}} > 0$, and relative-entropy mixing $\Ent_\mu(E_A f^2) + \Ent_\mu(E_B f^2) \le (1 + \eta)\Ent_\mu(f^2)$ with $\eta < 1$, then
+\begin{equation}
+\label{eq:lsi-assembly}
+\alpha_{\mathrm{LSI}}(\Lambda) \;\ge\; \frac{1 - \eta}{M_{\mathrm{cov}}}\,\alpha_{\mathrm{win}}.
+\end{equation}
+\item \emph{(Recursive $d$-dimensional binary cover, Theorem~25)} Iterating $d$ nested binary overlapping covers ($M_{\mathrm{cov}} = 2$, contraction defect $\eta < 1$ at each coordinate split) preserves a strictly positive, volume-independent global LSI constant
+\begin{equation}
+\label{eq:ddim-cover}
+\alpha_{\mathrm{LSI}}(\Lambda_d) \;\ge\; \left(\frac{1 - \eta}{2}\right)^d \alpha_{\mathrm{win}} \;>\; 0.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Adding the two entropy chain rules gives $\E_\mu[\Ent_A(f^2)] + \E_\mu[\Ent_B(f^2)] = 2\Ent_\mu(f^2) - (\Ent_\mu(E_A f^2) + \Ent_\mu(E_B f^2)) \ge (1-\eta)\Ent_\mu(f^2)$. Multiplying by $\alpha_{\mathrm{win}}$, applying the local window LSI on $A$ and $B$, and dividing by $M_{\mathrm{cov}}$ proves~\eqref{eq:lsi-assembly}. Part~(2) follows by induction on $d$ with $M_{\mathrm{cov}} = 2$.
+\end{proof}
+
+\begin{theorem}[Dobrushin $\ell^\infty$ Contraction and Clustering-to-Gap Bridge; Lean Theorems~27--30, 43]
+\label{thm:dobrushin-bridge}
+Let $C \in K^{n\times n}$ be a nonnegative Dobrushin interdependence matrix with uniform row-sum bound $\max_i \sum_j C_{ij} \le \eta \in [0, 1)$.
+\begin{enumerate}
+\item \emph{(Power contraction and Neumann bound, Theorems~27--28)} For every $k, N \in \N$, $(C^k)_{ij} \ge 0$, $\max_i \sum_j (C^k)_{ij} \le \eta^k$, and the partial Neumann sum obeys $(1-\eta)\sum_{k=0}^{N-1} \eta^k = 1 - \eta^N$, hence $\sum_{k=0}^{N-1} \eta^k \le (1-\eta)^{-1}$.
+\item \emph{(Finite-range exponential correlation decay, Theorem~29)} Combining the Neumann susceptibility $(1-\eta)^{-1}$ with block-distance oscillation decay $\eta^m$ ($m = \lfloor \operatorname{dist}(A,B)/R\rfloor$) yields
+\[
+|\Cov_\mu(O_A, O_B)| \;\le\; \frac{\eta^m}{4(1 - \eta)}\,\osc(O_A)\,\osc(O_B).
+\]
+\item \emph{(Archimedean clustering-to-spectral-gap domination, Theorems~30 and~43)} Over any Archimedean ordered field $K$, if a nonnegative spectral mode $r \ge 0$ with positive weight $c > 0$ obeys $c\,r^k \le C_0\,\rho^k$ (or $c\,r^{2k} \le C_0\,\rho^{2k}$) for all $k \in \N$ with $\rho > 0$, then $r \le \rho$. In particular, temporal exponential clustering at rate $\xi^{-1} = -\ln \rho > 0$ implies the transfer-matrix spectral radius bound $\|P|_{\mathbf{1}^\perp}\| \le \rho$ and physical mass gap $\Dphys \ge \xi^{-1} > 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) follows by induction on $k$ via double-sum interchange. For~(3), if $r > \rho$, let $x := (r - \rho)/\rho > 0$ so $r/\rho = 1 + x$. Dividing $c\,r^k \le C_0\rho^k$ by $c\rho^k$ gives $(1+x)^k \le C_0/c$ for all $k \in \N$. By the Archimedean property there exists $N \in \N$ with $(C_0/c)/x < N+1$, whence Bernoulli's inequality (Proposition~\ref{prop:foundations}(4)) yields $(1+x)^{N+1} \ge 1 + (N+1)x > C_0/c$, contradiction.
+\end{proof}
+
+\section{Transfer-Matrix Back End: Refutation of Version~1 Remark~2.8 and Perron--Frobenius Doob Repair}
+\label{sec:doob}
+
+We now turn to the main structural discovery of Version~2: the exact spectral analysis of the lattice gauge transfer-matrix back end and the resolution of the row-normalization error left inside Version~1's Remark~2.8.
+
+\subsection{Slab Kernels, Row Normalization, and the Perron--Frobenius Doob \texorpdfstring{$h$}{h}-Transform}
+\label{sec:doob-def}
+
+On a periodic Euclidean lattice $\Lambda = \Lambda_s \times (\Z/L\Z)$ (even $L$), the Wilson action splits into $L$ symmetric time-slabs with symmetric positive-entry slab kernel $K(\sigma, \sigma') = \int W(\sigma, \tau, \sigma')\,d\tau = K(\sigma', \sigma) > 0$. By exact slab composition, the partition function is $Z_L = \Tr(K^L)$ and the two-point correlation function of a single-slice observable $O$ is
+\begin{equation}
+\label{eq:kernel-corr}
+\E_{\mu_L}\bigl[O(0)\,O(n)\bigr] = \frac{\Tr(K^{L-n} O K^n O)}{\Tr(K^L)} \qquad (0 \le n \le L).
+\end{equation}
+Let $\lambda_0 > |\lambda_1| \ge \cdots$ be the eigenvalues of the symmetric positive kernel $K$, with strictly positive Perron--Frobenius eigenvector $K\psi_0 = \lambda_0\psi_0$ ($\psi_0(\sigma) > 0$). The \emph{true physical mass gap} governing exponential decay of~\eqref{eq:kernel-corr} as $L \to \infty$ is
+\begin{equation}
+\label{eq:true-gap}
+\Dphys(K) := -\ln\!\left(\frac{|\lambda_1(K)|}{\lambda_0(K)}\right).
+\end{equation}
+
+Version~1 (Definition~2.2) instead introduced the row-sum normalizer $D_i := \sum_j K_{ij}$, auxiliary measure $\nu_i := D_i / \sum_k D_k$, and row-normalized Markov operator $\That := D^{-1}K$ (similar to $\Ttilde := D^{-1/2} K D^{-1/2}$). Although $\That$ is reversible with respect to $\nu$ and isospectral to $\Ttilde$, its invariant measure $\nu \propto D$ is \emph{not} the Gibbs time-slice marginal $\pi_{\mathrm{Gibbs}, i} = \psi_{0,i}^2/\|\psi_0\|_2^2$, and---contrary to Version~1 Remark~2.8---its spectral gap $\Delta(\That) := -\ln|\mu_1(\That)|$ is \emph{not} equal to $\Dphys(K)$ whenever $D$ is non-constant!
+
+The exact canonical Markov operator matching both the path-integral Gibbs marginal and the physical spectrum is the \emph{Perron--Frobenius Doob $h$-transform}:
+\begin{equation}
+\label{eq:doob-def}
+(\Pdoob)_{ij} := \frac{K_{ij}\,\psi_{0,j}}{\lambda_0\,\psi_{0,i}}
+\qquad \Longleftrightarrow \qquad \Pdoob = \lambda_0^{-1}\Psi_0^{-1} K \Psi_0, \quad \Psi_0 = \operatorname{diag}(\psi_0).
+\end{equation}
+
+\begin{theorem}[Canonical Perron--Frobenius Doob Repair; Lean Theorems~31--35, 42]
+\label{thm:doob-repair}
+Let $K \in K^{n\times n}$ be any symmetric kernel with strictly positive eigenvector $K\psi_0 = \lambda_0\psi_0$ ($\psi_{0,i} > 0$, $\lambda_0 > 0$).
+\begin{enumerate}
+\item \emph{(Row-normalized detailed balance, Theorem~31)} $\That = D^{-1}K$ satisfies $\nu_i \That_{ij} = \nu_j \That_{ji}$ for $\nu_i = D_i/Z$.
+\item \emph{(Doob stochasticity and Gibbs reversibility, Theorems~32--33)} $\Pdoob$ is row-stochastic ($\sum_j (\Pdoob)_{ij} = 1$) and satisfies exact detailed balance with respect to the true infinite-time Gibbs slice marginal $\pi_{\mathrm{Gibbs},i} = \psi_{0,i}^2 / Z_\psi$:
+\[
+\pi_{\mathrm{Gibbs},i} (\Pdoob)_{ij} = \frac{K_{ij}\psi_{0,i}\psi_{0,j}}{\lambda_0 Z_\psi} = \pi_{\mathrm{Gibbs},j} (\Pdoob)_{ji}.
+\]
+\item \emph{(Exact isospectrality, Theorem~34)} For every $r \in K$ and vector $u$, $\Pdoob u = r u \iff K(\Psi_0 u) = (\lambda_0 r)(\Psi_0 u)$. Consequently, $\Spec(\Pdoob) = \lambda_0^{-1}\Spec(K)$ and $\Delta(\Pdoob) = \Dphys(K)$ identically, and in the $L \to \infty$ limit~\eqref{eq:kernel-corr} equals $\langle O, \Pdoob^n O\rangle_{L^2(\pi_{\mathrm{Gibbs}})}$.
+\item \emph{(Constant-row-sum coincidence, Theorem~35)} If $D_i \equiv D_0$ is constant (as in $d=2$ link-flip homogeneous reductions), then $\psi_0 = \mathbf{1}$ with $\lambda_0 = D_0$ and $\Pdoob = D^{-1}K$ identically.
+\item \emph{(Gauge-subspace preservation, Theorem~42)} If a gauge-averaging projector $\Pi_{\mathrm{phys}}$ commutes with $K$ ($\Pi_{\mathrm{phys}} K = K \Pi_{\mathrm{phys}}$) and $\psi_0$ is constant on every gauge orbit (automatic by Perron--Frobenius uniqueness), then $\Pi_{\mathrm{phys}} \Pdoob = \Pdoob \Pi_{\mathrm{phys}}$, so $\Pdoob$ preserves $\Hphys = \operatorname{Im}(\Pi_{\mathrm{phys}})$ and $\operatorname{gap}(\Pdoob|_{\Hphys}) \ge \operatorname{gap}(\Pdoob|_{\mathbf{1}^\perp})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(1) reduces to $(D_i/Z)(K_{ij}/D_i) = K_{ij}/Z = K_{ji}/Z$. For~(2), $\sum_j (\Pdoob)_{ij} = (\lambda_0 \psi_{0,i})^{-1}(K\psi_0)_i = 1$, and $\pi_{\mathrm{Gibbs},i}(\Pdoob)_{ij} = K_{ij}\psi_{0,i}\psi_{0,j}/(\lambda_0 Z_\psi)$ is manifestly symmetric in $(i,j)$. Part~(3) follows directly from the similarity $\Pdoob = \lambda_0^{-1}\Psi_0^{-1} K \Psi_0$; in the $L\to\infty$ limit, projecting $K^{L-n}$ onto $\lambda_0^{L-n}|\psi_0\rangle\langle\psi_0|/\|\psi_0\|_2^2$ in~\eqref{eq:kernel-corr} yields $\langle O\psi_0, (\lambda_0^{-1}K)^n O\psi_0\rangle/\|\psi_0\|_2^2 = \langle O, \Pdoob^n O\rangle_{L^2(\pi_{\mathrm{Gibbs}})}$. Part~(4) holds since $K\mathbf{1} = D_0\mathbf{1}$. For~(5), orbit constancy of $\psi_0$ implies $\Pi_{\mathrm{phys}}\Psi_0 = \Psi_0\Pi_{\mathrm{phys}}$ and $\Pi_{\mathrm{phys}}\Psi_0^{-1} = \Psi_0^{-1}\Pi_{\mathrm{phys}}$, so $\Pi_{\mathrm{phys}}\Pdoob = \lambda_0^{-1}\Psi_0^{-1}(\Pi_{\mathrm{phys}}K)\Psi_0 = \lambda_0^{-1}\Psi_0^{-1}(K\Pi_{\mathrm{phys}})\Psi_0 = \Pdoob\Pi_{\mathrm{phys}}$.
+\end{proof}
+
+\subsection{Bidirectional Spectral-Bias Refutation of Version~1 Remark~2.8}
+\label{sec:remark28-refutation}
+
+We now prove that replacing $K$ (or $\Pdoob$) by Version~1's row-normalized operator $\That = D^{-1}K$ introduces an uncontrolled \emph{bidirectional} spectral bias: it always strictly underestimates $\Dphys$ in dimension $n=2$, yet can strictly overestimate $\Dphys$ already in dimension $n=3$, making $\Delta(\That)$ unsound even as a lower bound!
+
+\begin{theorem}[Universal $2\times 2$ Underestimation and $3\times 3$ Overestimation; Lean Theorems~36--38]
+\label{thm:bidirectional-bias}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Universal $2\times 2$ gap underestimation, Theorem~36)} For \emph{every} $2\times 2$ symmetric strictly positive-definite slab kernel $K = \begin{psmallmatrix} a & b \\ b & c \end{psmallmatrix}$ ($a,b,c > 0$, $ac > b^2$) with Perron eigenvalue $\lambda_0 = \frac{a+c + \sqrt{(a-c)^2 + 4b^2}}{2}$, one has the exact algebraic identity
+\begin{equation}
+\label{eq:2x2-ident}
+2\lambda_0^2 - 2(a+b)(b+c) = (a-c)^2 + (a+c)\bigl(\sqrt{(a-c)^2 + 4b^2} - 2b\bigr) \;\ge\; 0,
+\end{equation}
+with strict inequality if and only if $a \neq c$ (i.e.\ $D_1 \neq D_2$). Consequently,
+\[
+\mu_1(D^{-1}K) = \frac{ac - b^2}{(a+b)(b+c)} \;\ge\; \frac{ac - b^2}{\lambda_0^2} = \frac{\lambda_1(K)}{\lambda_0(K)},
+\]
+so $\Delta(D^{-1}K) \le \Dphys(K)$ strictly whenever $D_1 \neq D_2$.
+\item \emph{(Exact rational $2\times 2$ witness, Theorem~37)} For $K_2 = \begin{psmallmatrix} 5 & 2 \\ 2 & 2 \end{psmallmatrix}$, $\Spec(K_2) = \{6, 1\}$, $\psi_0 = (2,1)$, $\pi_{\mathrm{Gibbs}} = (4/5, 1/5)$, and $\Spec(\Pdoob) = \{1, 1/6\}$, whereas $\Spec(D^{-1}K_2) = \{1, 3/14\}$ with $3/14 > 1/6$ ($\Delta(\That_2) \approx 1.5404 < 1.7918 \approx \Dphys(K_2)$).
+\item \emph{(Exact rational $3\times 3$ SPD refutation of Version~1 Remark~2.8, Theorem~38)} Consider the strictly positive-definite symmetric slab kernel
+\begin{equation}
+\label{eq:K3}
+K_3 = \begin{pmatrix} 8 & 1 & 2 \\ 1 & 8 & 2 \\ 2 & 2 & 2 \end{pmatrix},
+\end{equation}
+whose leading principal minors are $(8, 63, 70) > 0$. Its exact spectrum is $\Spec(K_3) = \{10, 7, 1\}$ with Perron eigenvector $\psi_0 = (2,2,1)$ and Gibbs slice marginal $\pi_{\mathrm{Gibbs}} = (4/9, 4/9, 1/9)$, giving
+\[
+\Pdoob(K_3) = \begin{pmatrix} 4/5 & 1/10 & 1/10 \\ 1/10 & 4/5 & 1/10 \\ 2/5 & 2/5 & 1/5 \end{pmatrix},
+\qquad \Spec(\Pdoob(K_3)) = \left\{1,\, \frac{7}{10},\, \frac{1}{10}\right\}.
+\]
+In contrast, $D = (11, 11, 6)$ yields $\Spec(D^{-1}K_3) = \{1,\, \frac{7}{11},\, \frac{5}{33}\}$. Therefore
+\begin{equation}
+\label{eq:K3-refutation}
+\begin{aligned}
+\mu_1(D^{-1}K_3) = \frac{7}{11} < \frac{7}{10} = \frac{\lambda_1(K_3)}{\lambda_0(K_3)}
+\;\Longrightarrow\;
+\Delta(D^{-1}K_3) &= \ln\!\frac{11}{7} \approx 0.4520 \\
+&> 0.3567 \approx \ln\!\frac{10}{7} = \Dphys(K_3).
+\end{aligned}
+\end{equation}
+On the centered observable $O = \operatorname{diag}(1, -1, 0)$, the exact Doob correlator is $\frac{8}{9}(\frac{7}{10})^n$ (matching the periodic trace~\eqref{eq:kernel-corr} as $L\to\infty$), whereas the row-normalized auxiliary correlator is $\frac{11}{14}(\frac{7}{11})^n$, decaying at the wrong exponential rate (Figure~\ref{fig:doob}(b)).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), let $d := 2\lambda_0 - (a+c) \ge 0$. From $\lambda_0^2 - (a+c)\lambda_0 + (ac-b^2) = 0$ we obtain $d^2 = (a-c)^2 + 4b^2 \ge 4b^2$, so $d \ge 2b$ (strictly when $a \neq c$), and $2\lambda_0^2 - 2(a+b)(b+c) = (a-c)^2 + (a+c)(d - 2b) \ge 0$ (strictly when $a \neq c$). Since $\lambda_1/\lambda_0 = (ac-b^2)/\lambda_0^2$ and $\mu_1(D^{-1}K) = \Tr(D^{-1}K) - 1 = (ac-b^2)/[(a+b)(b+c)]$, dividing $ac - b^2 > 0$ yields $\mu_1 \ge \lambda_1/\lambda_0$. Parts~(2) and~(3) are verified directly by explicit rational eigenvectors: $K_2(2,1)^\top = 6(2,1)^\top$, $K_2(1,-2)^\top = (1,-2)^\top$, $\That_2(4,-7)^\top = \frac{3}{14}(4,-7)^\top$; and $K_3(2,2,1)^\top = 10(2,2,1)^\top$, $K_3(1,-1,0)^\top = 7(1,-1,0)^\top$, $K_3(1,1,-4)^\top = (1,1,-4)^\top$, $\That_3(1,-1,0)^\top = \frac{7}{11}(1,-1,0)^\top$, $\That_3(3,3,-11)^\top = \frac{5}{33}(3,3,-11)^\top$.
+\end{proof}
+
+\subsection{Exact \texorpdfstring{$(2+1)$D $\Z_2$}{(2+1)D Z2} Wilson Lattice Gauge Slabs: Opposite Weak-Coupling Limits}
+\label{sec:z2-slabs}
+
+The spectral bias of $D^{-1}K$ is not a contrived matrix pathology: it erupts dramatically in actual lattice gauge slabs whenever $d \ge 3$, where spatial plaquettes make $D(\sigma)$ non-constant. Consider a $(2+1)$D $\Z_2$ Wilson lattice gauge theory whose spatial slice consists of a single plaquette (4 spatial links $s_0,s_1,s_2,s_3 \in \{\pm 1\}$, 4 vertices, and 4 temporal links $t_0,\dots,t_3 \in \{\pm 1\}$ per slab). Write $x := e^{\beta/2} > 1$, $c = \cosh\beta = \frac{1}{2}(x^2 + x^{-2})$, and $s = \sinh\beta = \frac{1}{2}(x^2 - x^{-2})$. Summing the slab weight over the $2^4 = 16$ temporal link configurations selects only even-degree subgraphs of the spatial cycle, yielding an exact rank-2 kernel on the $16$-dimensional link space that commutes with the $\Z_2^4$ spatial gauge-averaging projector $\Pi_{\mathrm{phys}}$ (verified on all $16\times 16$ entries in SymPy Suite~4). On the two-dimensional gauge-invariant quotient indexed by the spatial plaquette holonomy $w = s_0 s_1 s_2 s_3 \in \{+1, -1\}$, the exact gauge-invariant slab kernel is (up to the overall constant $128$)
+\begin{equation}
+\label{eq:z2-1plaq}
+K_{\mathrm{inv}}^{(1)}(x) =
+\begin{pmatrix}
+x^2(c^4 + s^4) & c^4 - s^4 \\
+c^4 - s^4 & x^{-2}(c^4 + s^4)
+\end{pmatrix}
+= \begin{pmatrix}
+\dfrac{x^{16}+6x^8+1}{8x^6} & \dfrac{x^8+1}{2x^4} \\[8pt]
+\dfrac{x^8+1}{2x^4} & \dfrac{x^{16}+6x^8+1}{8x^{10}}
+\end{pmatrix}.
+\end{equation}
+
+\begin{theorem}[Opposite Weak-Coupling Asymptotics on the $(2+1)$D $\Z_2$ Gauge Slab; Lean Theorems~39--40]
+\label{thm:z2-divergence}
+For every $x = e^{\beta/2} > 1$:
+\begin{enumerate}
+\item \emph{(Exact positivity and growing physical mass gap, Theorem~39)}
+\[
+\det K_{\mathrm{inv}}^{(1)}(x) = \frac{(x^8 - 1)^4}{64 x^{16}} = 4\sinh^4(2\beta) > 0, \qquad D_1(x) > D_2(x),
+\]
+and the true physical spectral ratio obeys $\frac{\lambda_1(K_{\mathrm{inv}}^{(1)})}{\lambda_0(K_{\mathrm{inv}}^{(1)})} < \frac{C(x)}{A(x)} = \frac{1}{x^4} = e^{-2\beta}$, so
+\begin{equation}
+\label{eq:z2-phys-gap}
+\Dphys\bigl(K_{\mathrm{inv}}^{(1)}(x)\bigr) \;>\; 2\beta \;\xrightarrow{\beta\to\infty}\; +\infty.
+\end{equation}
+\item \emph{(Weak-coupling collapse of Version~1's row-normalized operator, Theorem~40)} For every $x \ge 2$ (i.e.\ $\beta \ge 2\ln 2$), letting $y = x^2 = u + 4$ ($u \ge 0$), the numerator of $\mu_1(D^{-1}K_{\mathrm{inv}}^{(1)}(x)) - (1 - 4/x^2)$ is the degree-$15$ polynomial $P_{15}(u) = 16u^{15} + 956u^{14} + \cdots + 62687567600u + 16913002500$ with all 16 coefficients strictly positive integers, proving
+\begin{equation}
+\label{eq:z2-row-collapse}
+\begin{aligned}
+\mu_1\bigl(D^{-1}K_{\mathrm{inv}}^{(1)}(x)\bigr) &> 1 - \frac{4}{x^2} = 1 - 4e^{-\beta} \\
+\Longrightarrow\quad \Delta\bigl(D^{-1}K_{\mathrm{inv}}^{(1)}\bigr) &< -\ln(1 - 4e^{-\beta}) \;\xrightarrow{\beta\to\infty}\; 0.
+\end{aligned}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $A, B, C$ be the entries of~\eqref{eq:z2-1plaq}. Direct expansion gives $AC - B^2 = (x^8 - 1)^4 / (64 x^{16}) > 0$ and $C = A/x^4 < A$ for all $x > 1$, hence $D_1 = A+B > B+C = D_2$. Since $K_{\mathrm{inv}}^{(1)}$ has strictly positive entries, its Perron eigenvalue satisfies $\lambda_0 > A$, so $\lambda_1/\lambda_0 = (AC - B^2)/\lambda_0^2 < AC/A^2 = C/A = x^{-4}$, giving~\eqref{eq:z2-phys-gap}. For~(2), substituting $y = x^2 = u + 4$ ($u \ge 0$) gives $\mu_1(D^{-1}K_{\mathrm{inv}}^{(1)}) = (y^4-1)^4 / (P_1 P_2)$ with $P_1 = y^8+4y^7+6y^4+4y^3+1 > 0$ and $P_2 = y^8+4y^5+6y^4+4y+1 > 0$. Clearing positive denominators, $\mu_1 > 1 - 4/y$ is equivalent to $y(y^4-1)^4 - (y-4)P_1 P_2 = P_{15}(u) > 0$, which holds for all $u \ge 0$ because all 16 coefficients of $P_{15}(u)$ are strictly positive integers (machine-checked in Lean Theorem~40 and SymPy Suite~4).
+\end{proof}
+
+The identical opposite-limit phenomenon persists on the two-plaquette $(2+1)$D $\Z_2$ gauge slab (7 spatial links, 6 vertices, exact $4\times 4$ gauge-invariant kernel $K_{\mathrm{inv}}^{(2)}(x)$ derived from the four Eulerian cycles of the two-square graph, verified strictly positive definite in SymPy Suite~4): at $x = 3$ ($\beta = 2\ln 3 \approx 2.197$), $\Dphys(K_{\mathrm{inv}}^{(1)}) = 4.397$ vs.\ $\Delta(\That^{(1)}) = 0.375$ ($11.7\times$ distortion), and $\Dphys(K_{\mathrm{inv}}^{(2)}) = 4.384$ vs.\ $\Delta(\That^{(2)}) = 0.299$ ($14.7\times$ distortion); see Table~\ref{tab:slabs} and Figure~\ref{fig:doob}(a).
+
+\begin{table}[ht]
+\centering
+\caption{Exact comparison of physical mass gap $\Dphys(K) = \Delta(\Pdoob)$ against Version~1's row-normalized operator $\Delta(D^{-1}K)$ across rational witnesses and $(2+1)$D $\Z_2$ Wilson lattice gauge slabs.}
+\label{tab:slabs}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model / Kernel & $r_{\mathrm{phys}} = \lambda_1/\lambda_0$ & $\mu_1(D^{-1}K)$ & $\Dphys(K) = \Delta(\Pdoob)$ & $\Delta(D^{-1}K)$ \\
+\midrule
+$K_2$ ($2\times 2$ SPD, Thm.~37) & $1/6 \approx 0.1667$ & $3/14 \approx 0.2143$ & $1.7918$ & $1.5404$ (under) \\
+$K_3$ ($3\times 3$ SPD, Thm.~38) & $7/10 = 0.7000$ & $7/11 \approx 0.6364$ & $0.3567$ & $0.4520$ (\textbf{over!}) \\
+$(2+1)$D $\Z_2$ 1-plaq, $x = 3/2$ ($\beta \approx 0.811$) & $0.09169$ & $0.17285$ & $2.3893$ & $1.7553$ \\
+$(2+1)$D $\Z_2$ 1-plaq, $x = 2$ ($\beta \approx 1.386$) & $0.05828$ & $0.44706$ & $2.8426$ & $0.8051$ \\
+$(2+1)$D $\Z_2$ 1-plaq, $x = 3$ ($\beta \approx 2.197$) & $0.01231$ & $0.68702$ & $4.3969$ & $0.3754$ \\
+$(2+1)$D $\Z_2$ 2-plaq ($4\times 4$), $x = 3$ & $0.01248$ & $0.74154$ & $4.3836$ & $0.2990$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_doob_vs_rownorm_z2_slabs.pdf}
+\caption{\textbf{(a)} Opposite weak-coupling asymptotics on 1-plaquette and 2-plaquette $(2+1)$D $\Z_2$ Wilson gauge slabs: the true physical gap $\Dphys(K) = \Delta(\Pdoob) > 2\beta$ diverges linearly in $\beta$, whereas Version~1's row-normalized gap $\Delta(D^{-1}K)$ collapses exponentially to~$0$. \textbf{(b)} Two-point correlator decay on the $3\times 3$ SPD witness $K_3$: the Doob correlator $\frac{8}{9}(\frac{7}{10})^n$ tracks the periodic path integral $\Tr(K^{L-n}OK^nO)/\Tr(K^L)$, whereas the row-normalized correlator $\frac{11}{14}(\frac{7}{11})^n$ decays strictly too fast and overestimates $\Dphys$.}
+\label{fig:doob}
+\end{figure}
+
+\subsection{Reflection-Positivity Gram Factorization and Effective-Mass Monotonicity}
+\label{sec:rp}
+
+\begin{theorem}[Reflection-Positivity Gram PSD and Log-Convexity; Lean Theorem~41]
+\label{thm:rp}
+Let $K = A^\top A$ be any Osterwalder--Seiler reflection-positive slab kernel. Then $v^\top K v = \|Av\|_2^2 \ge 0$ for all $v \in K^n$, so all eigenvalues of $K$ and $\Pdoob$ are nonnegative ($r_j \ge 0$). Consequently, every spectral two-point correlator $C(n) = \sum_j w_j r_j^n$ ($w_j \ge 0$, $r_j \ge 0$) is nonnegative and log-convex:
+\begin{equation}
+\label{eq:log-convex}
+C(n+1)^2 \;\le\; C(n)\,C(n+2) \qquad \forall n \in \N,
+\end{equation}
+implying that the Euclidean effective mass $m_{\mathrm{eff}}(n) := \ln(C(n)/C(n+1))$ is monotonically non-increasing and converges downward to $\Dphys$ (Figure~\ref{fig:obstructions}(b)).
+\end{theorem}
+
+\begin{proof}
+For any $v \in K^n$, $v^\top(A^\top A)v = \sum_p (\sum_i A_{pi} v_i)^2 \ge 0$. Applying weighted Cauchy--Schwarz (Proposition~\ref{prop:foundations}(1)) with weights $\tilde{w}_j = w_j r_j^n \ge 0$, $f_j = 1$, and $g_j = r_j$ immediately yields $(\sum_j w_j r_j^{n+1})^2 \le (\sum_j w_j r_j^n)(\sum_j w_j r_j^{n+2})$, i.e.~\eqref{eq:log-convex}.
+\end{proof}
+
+\section{Sharp Structural Obstructions and Version~1 Quantitative Audit}
+\label{sec:obstructions}
+
+We prove four sharp obstructions establishing that none of the conditional hypotheses in~\eqref{eq:pipeline} can be dropped, together with an exact rational audit of Version~1's Section~9 arithmetic.
+
+\begin{theorem}[Four Irreducible Obstructions; Lean Theorems~44--46, 49--50]
+\label{thm:obstructions}
+\begin{enumerate}
+\item \emph{(Broken-window ferromagnetic interface collapse, Theorem~44)} \label{thm:broken-window}
+Consider two locally uniform-$O(1)$-gapped spin windows ($\lambda_{\mathrm{win}} = 1$) coupled across a ferromagnetic interface of weight ratio $e = e^{2\beta b} > 1$ (so correlation $t = \tanh(\beta b) = \frac{e-1}{e+1}$). By Theorem~\ref{thm:two-window}(4), the global spectral gap satisfies
+\[
+\lambda_{\mathrm{global}} = 1 - t = \frac{2}{e + 1} < \frac{2}{e} = 2 e^{-2\beta b} \;\xrightarrow{\beta b \to \infty}\; 0,
+\]
+proving that uniform local window LSI cannot prevent exponential global collapse without a uniform inter-window contraction $\eta < 1$ (Figure~\ref{fig:obstructions}(a)).
+\item \emph{(Linear-in-$\beta$ fiber oscillation and naive Holley--Stroock collapse, Theorems~45--46)} \label{thm:fiber-osc}\label{thm:hs-collapse}
+For a single link $U$ meeting $n_p$ frozen background plaquettes in Wilson $\Z_2$ or $\mathrm{SU}(N_c)$ (even $N_c$) gauge theory, aligning $U = \pm I$ with the staple yields conditional action oscillation $2\beta n_p$ ($\Z_2$) and $2\beta N_c n_p$ ($\mathrm{SU}(N_c)$), growing strictly linearly in $\beta$ and refuting Version~1's withdrawn ``$O(1)$ regardless of $\beta$'' claim. Consequently, any single-link Holley--Stroock bound $\alpha_0 / E_{\mathrm{osc}}$ with $E_{\mathrm{osc}} \ge 1 + c\beta + \frac{1}{2}(c\beta)^2$ satisfies $\alpha_0 / E_{\mathrm{osc}} < 2\alpha_0 / (c\beta)^2$.
+\item \emph{(Non-reflection-positive signed transfer counterexample, Theorem~49)}
+The symmetric positive-entry kernel $K_{\mathrm{neg}} = \begin{psmallmatrix} 1 & 3 \\ 3 & 1 \end{psmallmatrix}$ has $\det K_{\mathrm{neg}} = -8 < 0$ and eigenvalues $\{4, -2\}$ ($r_1 = -1/2 < 0$). Its correlator alternates in sign ($C(1) = -1/2 < 0 < 1/4 = C(2)$), violating positivity and effective-mass monotonicity despite symmetry and positivity of entries.
+\item \emph{(Four-axis irreducibility ledger, Theorem~50)}
+Combining Theorems~19, 37, 38, 40, 44, and~49 certifies simultaneously in exact rational arithmetic that dropping inter-window contraction, replacing $K$ by $D^{-1}K$, dropping reflection positivity $K \succeq 0$, or dropping spin symmetry each independently breaks a distinct link of the pipeline~\eqref{eq:pipeline}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), $1 - \frac{e-1}{e+1} = \frac{2}{e+1} < \frac{2}{e}$ for all $e > 1$. For~(2), $\beta n_p (N_c - (-N_c)) = 2\beta N_c n_p$ (and $2\beta n_p$ for $\Z_2$), and $E_{\mathrm{osc}} \ge 1 + c\beta + \frac{1}{2}(c\beta)^2 > \frac{1}{2}(c\beta)^2$ implies $\alpha_0/E_{\mathrm{osc}} < 2\alpha_0/(c\beta)^2$. For~(3), $K_{\mathrm{neg}}(1,1)^\top = 4(1,1)^\top$ and $K_{\mathrm{neg}}(1,-1)^\top = -2(1,-1)^\top$, yielding $r_1 = -1/2 < 0 < (-1/2)^2 = 1/4$. Part~(4) combines the four verified rational witnesses.
+\end{proof}
+
+\begin{proposition}[Exact Audit of Version~1 Section~9 Arithmetic; Lean Theorems~47--48]
+\label{prop:v1-sec9}
+For $d=4$ hypercubic lattice gauge theory with $\mathrm{SU}(2)$ ($\alpha_0 = 1/2$, $L_{\mathrm{RG}} = 2$, $r = 2^{-3/2} = \sqrt{2}/4$):
+\begin{enumerate}
+\item Each link belongs to $2(d-1) = 6$ unoriented plaquettes ($24$ in the oriented convention of Version~1), and the naive single-site Holley--Stroock bound $\alpha_{\mathrm{ss}} = \frac{1}{2}e^{-24\beta}$ strictly halves Version~1's printed $e^{-24\beta}$ (giving $5.32\times 10^{-25}$ vs.\ $1.2\times 10^{-24}$ at $\beta = 2.3$).
+\item The geometric multiscale prefactor equals $\frac{r}{(1-r)^2} = \frac{16 + 18\sqrt{2}}{49}$ exactly, strictly bracketed without floats by $\frac{84}{100} < \frac{16 + 18\sqrt{2}}{49} < \frac{85}{100}$ via $(84\cdot 49 - 1600)^2 = 6330256 < 6480000 = 2\cdot 1800^2 < 6579225 = (85\cdot 49 - 1600)^2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_two_window_collapse_and_effective_mass.pdf}
+\caption{\textbf{(a)} Broken-window ferromagnetic interface collapse (Theorem~\ref{thm:obstructions}(1)): every single window retains $\lambda_{\mathrm{win}} = 1$, yet the global gap collapses exponentially as $1 - \tanh(\beta b) = \frac{2}{e^{2\beta b}+1} < 2e^{-2\beta b}$. \textbf{(b)} Effective-mass monotonicity under reflection positivity (Theorem~\ref{thm:rp}) on $K_3 \succeq 0$: $m_{\mathrm{eff}}(n)$ decreases monotonically to the true physical mass gap $\Dphys = -\ln(7/10) \approx 0.3567$, while Version~1's row-normalized operator erroneously reports $\Delta(\That_3) = -\ln(7/11) \approx 0.4520$.}
+\label{fig:obstructions}
+\end{figure}
+
+\section{Scope and Formalization Boundary Ledger}
+\label{sec:ledger}
+
+Table~\ref{tab:scope} maps every result in this manuscript 1:1 to its Lean~4.36.0 declaration, zero-float SymPy suite, and exact formalization boundary. The entire Lean~4.36.0 project builds cleanly under \texttt{-DwarningAsError=true} with 0~\texttt{sorry}, 0~\texttt{admit}, and 0~\texttt{native\_decide}; \texttt{lean/AuditAxioms.lean} confirms that all 50 declarations depend strictly on standard Lean axioms within \texttt{[propext, Classical.choice, Quot.sound]}. The companion zero-float verification module \texttt{src/verify\_zero\_float.py} includes an AST guard proving zero floating-point literals, zero \texttt{float}/\texttt{evalf}/\texttt{N} calls, and zero numerical-library imports across both \texttt{src/} and \texttt{tests/} (6/6 \texttt{pytest -W error}); floating-point plotting is strictly segregated in \texttt{scripts/generate\_figures.py}.
+
+\begin{table}[ht]
+\centering
+\caption{Scope \& Formalization Boundary Ledger mapping all 50 audited Lean~4.36.0 theorems and 5 zero-float SymPy suites to manuscript sections and exact scope status.}
+\label{tab:scope}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{2.9cm}p{4.6cm}p{1.6cm}p{5.5cm}@{}}
+\toprule
+Lean Module (Decls) & Headline Theorems Verified & SymPy Suite & Exact Scope \& v1 Adjudication \\
+\midrule
+\texttt{OrderedField\allowbreak Foundations} (Thms 1--10) &
+Discriminant positivity, weighted Cauchy--Schwarz, variance shift/expansion, total variance, reversible self-adjointness, Dirichlet identity, Bernoulli inequality &
+Suite~1 &
+Unconditional over any Archimedean \texttt{OrdField} (instantiated by \texttt{Rat}); zero transcendental axioms. \\
+\addlinespace[3pt]
+\texttt{DiscreteLSI\allowbreak AndRothaus} (Thms 11--20) &
+$2\alpha_{\mathrm{LSI}} \le \alpha_{\mathrm{MLSI}} \le \lambda_{\mathrm{gap}}$, log-mean kernel, Rothaus tight conversion \& bounds, exact $\mathrm{Ber}(p)$ gap $=1$, symmetric saturation, $\mathrm{Ber}(2^{-r})$ ceiling, 2-block tensorization &
+Suite~1 &
+Unconditional on finite discrete reversible chains; second-order linearization uses explicit $O(\varepsilon^3)$ hypothesis verified symbolically in SymPy Suite~1. \\
+\addlinespace[3pt]
+\texttt{Windowed\allowbreak Conditional\allowbreak Assembly} (Thms 21--30) &
+Two-subspace angle bound, variance contraction, global Poincar\'e \& LSI assembly, $d$-dim binary cover, exact 2-spin Ising saturation, Dobrushin $\ell^\infty$ contraction \& Neumann bound, clustering-to-gap chain &
+Suite~2 &
+Explicitly conditional on $\alpha_{\mathrm{win}} > 0$ and $\eta < 1$; proves v1's withdrawn ``no Dobrushin'' claim cannot be reinstated without replacing $\eta < 1$. \\
+\addlinespace[3pt]
+\texttt{TransferMatrix\allowbreak DoobBackend} (Thms 31--42) &
+Row-norm DB, Doob stochasticity, Gibbs reversibility, exact isospectrality, constant-$D$ coincidence, universal $2\times 2$ underestimate, $K_2$ \& $K_3$ witnesses, $(2+1)$D $\Z_2$ slab $\det > 0$ \& weak-coupling divergence, RP Gram PSD \& log-convexity, gauge commutation &
+Suites~3 \& 4 &
+Unconditional finite-state theorems; rigorously refutes v1 Remark~2.8's spectral invariance claim ($K_3$ overestimate $7/11 < 7/10$; $(2+1)$D $\Z_2$ opposite limits) and gives exact $\Pdoob$ repair. \\
+\addlinespace[3pt]
+\texttt{Sharp\allowbreak Obstructions\allowbreak AndScope} (Thms 43--50) &
+Archimedean power domination, broken-window interface collapse, linear-in-$\beta$ fiber oscillation, naive HS collapse, v1 Sec.~9 combinatorics/prefactor/bracket, non-RP signed counterexample, 4-axis irreducibility ledger &
+Suite~5 &
+Unconditional obstructions \& exact v1 audit; confirms no unconditional 4D continuum Yang--Mills mass gap is claimed or implied. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Version~2 transforms \texttt{ARR-2026-2MF2AYPVBX9V5T7Y} into a self-contained, formally verified foundation for the conditional LSI-to-transfer-matrix-gap architecture. On the front end, we established exact discrete Rothaus linearization, defective-to-tight conversion, asymmetric Bernoulli separation, sharp two-window alternating-projection contraction, $d$-dimensional binary-cover LSI assembly, and Dobrushin $\ell^\infty$ clustering-to-gap bridges, together with sharp obstructions showing that uniform local window LSI alone cannot survive ferromagnetic interface coupling or linear-in-$\beta$ fiber oscillation. On the transfer-matrix back end, we discovered and proved that Version~1's own Remark~2.8 suffered from a bidirectional spectral-bias error---where row-normalization $\That = D^{-1}K$ strictly underestimates $\Dphys(K)$ for all non-uniform $2\times 2$ SPD kernels, can strictly overestimate $\Dphys(K)$ already at $3\times 3$ ($K_3$), and collapses to $0$ while $\Dphys(K) \to +\infty$ on $(2+1)$D $\Z_2$ Wilson gauge slabs---and replaced it with the canonical Perron--Frobenius Doob $h$-transform $\Pdoob = \lambda_0^{-1}\Psi_0^{-1} K \Psi_0$, which simultaneously restores exact Gibbs reversibility, exact physical isospectrality, reflection-positivity effective-mass monotonicity, and gauge-invariant subspace commutation.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

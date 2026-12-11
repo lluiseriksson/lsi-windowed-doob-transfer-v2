@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, Lean 4 formalization, or verification suite, please cite it as below."
+title: "From Uniform Log-Sobolev Inequalities to Transfer-Matrix Mass Gaps: Rothaus Linearization, Overlapping-Window Contraction, Perron-Frobenius Doob Repair of Lattice Gauge Slabs, and Exact Obstructions"
+authors:
+  - family-names: "Eriksson"
+    given-names: "Lluis"
+    affiliation: "Independent Researcher, Östersund, Sweden"
+    email: "editor@airr.science"
+version: "2.0.0"
+date-released: "2026-12-11"
+license: "MIT"
+url: "https://airr.science/papers/ARR-2026-2MF2AYPVBX9V5T7Y/"
+repository-code: "https://github.com/lluiseriksson/lsi-windowed-doob-transfer-v2"
+identifiers:
+  - type: other
+    value: "ARR-2026-2MF2AYPVBX9V5T7Y"
